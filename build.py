@@ -210,8 +210,7 @@ def nav(base: str = "") -> str:
     return f"""<header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="{base}index.html">
-      <img class="brand-logo brand-logo-dark" src="{base}assets/brand/logo-rst-dark.png" width="1717" height="512" alt="Research Software Training NL">
-      <img class="brand-logo brand-logo-light" src="{base}assets/brand/logo-rst-light.png" width="1717" height="512" alt="Research Software Training NL">
+      <span class="brand-name">Open Source Alternatives</span>
       <span class="brand-sub">Meet-Up 2026</span>
     </a>
     <nav aria-label="Primary">
@@ -226,16 +225,15 @@ def nav(base: str = "") -> str:
 </header>"""
 
 
-def footer(base: str = "") -> str:
+def footer() -> str:
     return f"""<footer class="site-footer" id="footer">
   <div class="wrap footer-grid">
     <div>
-      <img class="footer-logo" src="{base}assets/brand/logo-rst-footer.png" width="3835" height="512" alt="Research Software Training NL and Netherlands eScience Center">
       <p class="footer-brand">Open Source Alternatives · Meet-Up 2026</p>
       <p>19 November 2026 · Netherlands eScience Center</p>
       <p class="footer-notice">{esc(EVENT["notice_short"])}</p>
       <p class="small">Summary compiled from the published materials. Source content is licensed CC BY 4.0; the build script, stylesheet and JavaScript are MIT.</p>
-      <p class="small">Design language: RST-NL · fonts Work Sans / Open Sans (SIL OFL) · logo © RST-NL / eScience Center · hero photo CC BY 4.0.</p>
+      <p class="small">Design language: RST-NL · fonts Work Sans / Open Sans (SIL OFL).</p>
     </div>
     <div>
       <p class="footer-heading">Cite the source</p>
@@ -278,7 +276,7 @@ def page(title: str, description: str, body: str, base: str = "") -> str:
 <main id="main">
 {body}
 </main>
-{footer(base)}
+{footer()}
 <script src="{base}assets/app.js" defer></script>
 </body>
 </html>
@@ -301,7 +299,7 @@ def render_index() -> str:
     )
 
     hero = f"""<section class="hero">
-  <div class="wrap hero-grid">
+  <div class="wrap">
     <div class="hero-copy">
       <p class="eyebrow light">{esc(EVENT["kicker"])}</p>
       <h1>Open Source Alternatives<br><em>to Proprietary Software</em></h1>
@@ -316,9 +314,6 @@ def render_index() -> str:
         <a class="btn" href="#swaps">Jump to the swap list</a>
         <a class="btn ghost" href="{esc(EVENT["record_url"])}" rel="noopener">Source record <span aria-hidden="true">↗</span></a>
       </div>
-    </div>
-    <div class="hero-media">
-      <img src="assets/img/hero.jpg" width="2046" height="1355" fetchpriority="high" alt="Participants working together around a table at an RST-NL event">
     </div>
   </div>
 </section>
@@ -461,8 +456,7 @@ def render_index() -> str:
         </ul>
         <p class="small muted">The session's collaborative document listed six groups, but only Groups 1–4 deposited an output PDF. Groups 5–6 are not represented here.</p>
         <p class="small muted">Tool icons: Simple Icons (CC0 collection); individual marks may carry their own licences and remain trademarks of their respective owners, used only to identify the projects. Category icons are original MIT-licensed line icons.</p>
-        <p class="small muted">Design language adapted from researchsoftwaretraining.nl. Fonts: Work Sans and Open Sans (SIL OFL). RST-NL and eScience Center logos used for brand identity.</p>
-        <p class="small muted">Hero photo: from the RST-NL meet-up introductory deck, CC BY 4.0.</p>
+        <p class="small muted">Design language adapted from researchsoftwaretraining.nl. Fonts: Work Sans and Open Sans (SIL OFL).</p>
         <p class="small muted">{esc(EVENT["provenance"])}</p>
       </div>
     </div>

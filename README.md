@@ -22,9 +22,7 @@ Source record: [10.5281/zenodo.25015871](https://doi.org/10.5281/zenodo.25015871
 │   ├── style.css
 │   ├── app.js                 # progressive enhancement only
 │   ├── favicon.svg
-│   ├── brand/                 # RST-NL + eScience Center logos
-│   ├── fonts/                 # Work Sans / Open Sans (SIL OFL)
-│   └── img/hero.jpg           # CC BY deck photo
+│   └── fonts/                 # Work Sans / Open Sans (SIL OFL)
 ├── data/
 │   ├── event.py               # event details, definitions, policy, resources, next steps
 │   ├── group1.py … group4.py  # normalized group content
@@ -102,7 +100,7 @@ The visual language is adapted from [researchsoftwaretraining.nl](https://resear
 - square cards/buttons, photo-led hero, dark slate footer
 - darker coral/teal shades for small text so the palette stays AA-readable
 
-Assets are local: the RST-NL/eScience Center logos in `assets/brand/`, Work Sans and Open Sans WOFF2 files in `assets/fonts/`, and a CC BY 4.0 meet-up photo in `assets/img/`. No external font or image requests.
+Assets are local: Work Sans and Open Sans WOFF2 files in `assets/fonts/`. No external font or image requests.
 
 ## Icons
 
@@ -127,8 +125,6 @@ No Jekyll build is needed; `.nojekyll` tells Pages to serve the files as-is. If 
 - **Build script, stylesheet, JavaScript and category icons**: MIT. See `LICENSE`.
 - **Original PDFs** in `sources/`: CC BY 4.0, as published in the Zenodo record.
 - **Work Sans and Open Sans**: SIL Open Font License 1.1.
-- **RST-NL and eScience Center logos**: brand identity of the respective organisations; not covered by the site's CC BY licence.
-- **Hero photo**: from the meet-up deck, CC BY 4.0.
 
 If you reuse the summary, please cite the original record:
 

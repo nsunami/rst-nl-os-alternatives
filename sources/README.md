@@ -16,6 +16,4 @@ They are licensed **Creative Commons Attribution 4.0 International (CC BY 4.0)**
 
 The introductory PowerPoint deck (`2026_11_19-RST-NL-Open-Source-Alternatives_def.pptx`) is not copied here because of its size; it is available from the Zenodo record.
 
-The site's hero photo is taken from that deck and is likewise CC BY 4.0.
-
 The PDFs are unmodified. Participants' names were removed in the published versions; only the two organisers are named.

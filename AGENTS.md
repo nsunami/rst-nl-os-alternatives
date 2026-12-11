@@ -31,7 +31,7 @@ Static summary site for the 2026-11-19 RST-NL meet-up. A stdlib-only Python gene
 - `data/icons.py` holds brand SVG paths, category icons, `ALTERNATIVE_ICONS`, `PROPRIETARY_ICONS` and `PROPRIETARY_MONOGRAMS`.
 - Icons are emitted as one inline SVG sprite per page by `render_sprite()`. `check_internal_links()` also checks `<use href="#i-...">`; a reference without a matching symbol fails the build.
 - Lookup normalises tool names (lowercase, punctuation removed). Unmatched names fall back to a monogram; add a slug to the relevant map and its path to `BRAND_ICONS` for a logo.
-- The visual system is intentionally aligned with researchsoftwaretraining.nl (Work Sans/Open Sans, coral/teal/slate/ice, local logos/fonts/hero photo). Do not hotlink assets or revert to the old serif/navy theme.
+- The visual system is intentionally aligned with researchsoftwaretraining.nl (Work Sans/Open Sans, coral/teal/slate/ice, local fonts). Do not hotlink assets or revert to the old serif/navy theme.
 - `assets/app.js` depends on `#swap-filter`, `#swap-count`, `.swap-card`, `.swap-category` and `.cat-count`. Update it whenever that markup/classes change; the build does not test JS.
 
 ## Git
