@@ -733,7 +733,7 @@ ul, ol {
   width: 1.05em;
   height: 1.05em;
   flex: none;
-  vertical-align: -.16em;
+  vertical-align: middle;
 }
 
 .alt-item > .icon,
@@ -751,7 +751,9 @@ ul, ol {
 }
 
 .icon.monogram {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 1.05rem;
   height: 1.05rem;
   background: color-mix(in srgb, var(--brand-2) 12%, var(--surface));
@@ -760,9 +762,7 @@ ul, ol {
   color: var(--brand-2);
   font-size: .58rem;
   font-weight: 700;
-  line-height: 1.05rem;
-  text-align: center;
-  vertical-align: -.18em;
+  line-height: 1;
 }
 
 .icon.monogram.prop-mono {
