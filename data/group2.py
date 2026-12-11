@@ -34,7 +34,7 @@ GROUP = {
         {"tool": "Wolfram Mathematica", "task": "Research modelling / simulations", "what": "Symbolic and numerical computation", "compat": "", "repro": "—", "source": ""},
         {"tool": "Jira", "task": "Project management", "what": "Issue and project tracking", "compat": "", "repro": "—", "source": ""},
         {"tool": "Microsoft Project", "task": "Project planning", "what": "Scheduling and resource planning", "compat": "", "repro": "—", "source": ""},
-        {"tool": "DMPonline", "task": "Data management plans", "what": "Creating and storing Data Management Plans", "compat": "", "repro": "—", "source": ""},
+        {"tool": "DMPonline", "task": "Data management plans", "what": "Creating and storing Data Management Plans", "compat": "", "repro": "—", "source": "", "flag": "Listed in the source's proprietary table, but DMPonline is itself open source (MIT-licensed DMPRoadmap). Preserved as recorded."},
         {"tool": "Closed LLMs (Claude, Copilot, ChatGPT)", "task": "AI assistance", "what": "Writing, coding and analysis", "compat": "", "repro": "—", "source": ""},
         {"tool": "Pure", "task": "Reporting / research outputs", "what": "Collects research outputs", "compat": "Windows / macOS; AWS / Azure", "repro": "—", "source": ""},
         {"tool": "GitHub Enterprise", "task": "Version control and hosting", "what": "Code hosting and collaboration", "compat": "", "repro": "—", "source": ""},
@@ -53,7 +53,7 @@ GROUP = {
         {"proprietary": "Slack, Teams", "alternative": "Mattermost, Zulip", "tradeoffs": "Different integrations and admin tooling; plan migration of history.", "interop": "", "repro": "", "source": "https://mattermost.com/"},
         {"proprietary": "Slack, Teams", "alternative": "Nextcloud Talk, Matrix/Element", "tradeoffs": "Self-hosted options; feature set and federation vary.", "interop": "", "repro": "", "source": "https://element.io/"},
         {"proprietary": "Cloud providers", "alternative": "Snellius (?)", "tradeoffs": "National HPC service, not an open-source replacement; recorded with a question mark.", "interop": "", "repro": "", "source": "https://www.surf.nl/en/dutch-national-supercomputer-snellius", "flag": "Tentative source entry; not an open-source alternative to cloud hosting."},
-        {"proprietary": "DMPonline", "alternative": "DSWizard", "tradeoffs": "Institutional templates and workflows may need rebuilding.", "interop": "", "repro": "", "source": "https://ds-wizard.org/"},
+        {"proprietary": "DMPonline", "alternative": "DSWizard", "tradeoffs": "Institutional templates and workflows may need rebuilding.", "interop": "", "repro": "", "source": "https://ds-wizard.org/", "flag": "The source lists DMPonline as proprietary, but its code is open source (MIT-licensed DMPRoadmap); the DCC-hosted service is free to researchers. Preserved as recorded."},
         {"proprietary": "Zoom, Teams", "alternative": "Jitsi Meet, Nextcloud Talk, Element X", "tradeoffs": "Self-hosting and recording/transcription features differ from Zoom.", "interop": "", "repro": "", "source": "https://jitsi.org/"},
         {"proprietary": "Adobe Illustrator", "alternative": "Inkscape, VectorCraft", "tradeoffs": "Different UI; 'VectorCraft' is recorded as written — verify the intended tool.", "interop": "", "repro": "", "source": "https://inkscape.org/", "flag": "The tool name 'VectorCraft' is recorded as written and should be verified."},
     ],
@@ -62,6 +62,7 @@ GROUP = {
         {"heading": "Round 2 notes", "body": "Not filled in the published PDF."},
         {"heading": "Our findings", "body": "The group did not complete the findings prompts in the published PDF."},
         {"heading": "Team name", "body": "The team-name field was left as “[Team name]” in the published PDF."},
+        {"heading": "Source quirks", "body": "DMPonline is listed in the source's proprietary table and mapped to DSWizard, but DMPonline is itself open source (MIT-licensed DMPRoadmap); it is preserved with a note. “VectorCraft” is recorded as written and should be verified. The cloud-hosting row points to Snellius with a question mark, which is not an open-source replacement."},
     ],
     "coverage": (
         "Jira, SnapGene, Pure, Microsoft Project and Adobe Photoshop were not mapped. "

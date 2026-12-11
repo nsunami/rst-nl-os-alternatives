@@ -54,5 +54,5 @@ Static summary site for the 2026-11-19 RST-NL meet-up. A stdlib-only Python gene
 ## Verification
 
 - No test, lint or typecheck suite exists. The primary gate is `python3 build.py` exiting 0 with `Internal links OK.`
-- After visual/JS changes, serve the site and check desktop + mobile, the swap filter (`QGIS` → 1 card, `SPSS` → 4, cleared → 41), dark mode and print. No browser automation is committed.
+- After visual/JS changes, serve the site and check desktop + mobile, the swap filter (`QGIS` → 1 card, `SPSS` → 4, cleared → 40), dark mode and print. No browser automation is committed.
 - `.gitignore` only covers Python caches and OS files; generated HTML is intentionally not ignored.

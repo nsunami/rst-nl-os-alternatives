@@ -38,7 +38,6 @@ SWAP_GROUPS = [
         "rows": [
             {"proprietary": "Microsoft Excel", "alternatives": "LibreOffice Calc, Nextcloud Office, DuckDB, OpenRefine, Open Data Editor", "groups": [1, 4], "caveat": "Calc lacks real-time co-editing; DuckDB is SQL-first; OpenRefine and Open Data Editor specialise in cleaning and validation."},
             {"proprietary": "Qualtrics", "alternatives": "LimeSurvey", "groups": [1], "caveat": "Self-hosted survey platform; verify question types and institutional templates."},
-            {"proprietary": "DMPonline", "alternatives": "DSWizard", "groups": [2], "caveat": "Institutional templates and workflows may need rebuilding."},
             {"proprietary": "Microsoft Forms", "alternatives": "", "groups": [1], "caveat": "No replacement was recorded in the group table.", "gap": True},
         ],
     },

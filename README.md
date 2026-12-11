@@ -104,7 +104,7 @@ Icons are looked up automatically from each tool name (alternative or proprietar
 - Everything is traceable to the record's six files; the site does not invent replacements.
 - Tool-name links point to official project or vendor websites recorded in `data/links.py`; categories, unnamed items and OS families stay unlinked.
 - Placeholder text in the source (`Lorem Ipsum`, `[Team name]`, empty "Our findings" sections) is marked, not filled in.
-- Ambiguous source entries (`Whisper` listed as proprietary, `VectorCraft`, `Snellius (?)`, the “Audio / Black Box” line) are preserved or flagged as recorded; `GraphPad Prism` and `Microsoft Outlook` are recorded as gaps because the source table has no alternative for them.
+- Ambiguous source entries (`Whisper` listed as proprietary, `DMPonline` listed as proprietary although it is MIT-licensed DMPRoadmap, `VectorCraft`, `Snellius (?)`, the “Audio / Black Box” line) are preserved or flagged as recorded; `GraphPad Prism` and `Microsoft Outlook` are recorded as gaps because the source table has no alternative for them.
 - Only the two organisers named in the record are named; participants are anonymised in the source.
 
 ## Design
