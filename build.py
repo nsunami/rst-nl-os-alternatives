@@ -24,6 +24,7 @@ from data.icons import (
     PROPRIETARY_ICONS,
     PROPRIETARY_MONOGRAMS,
 )
+from data.links import LINK_GAPS, TOOL_URLS
 from data.wikidata import WIKIDATA_GAPS, WIKIDATA_IDS
 
 ROOT = Path(__file__).resolve().parent
@@ -39,6 +40,16 @@ def esc(value: object) -> str:
 
 def is_blank(value: object) -> bool:
     return str(value or "").strip() in {"", "—", "-"}
+
+
+def external_attrs(url: str) -> str:
+    """Return target/rel attributes for external http(s) links.
+
+    Internal links, local PDFs and mailto: links stay in the current tab.
+    """
+    if str(url or "").strip().startswith(("http://", "https://")):
+        return ' target="_blank" rel="noopener"'
+    return ""
 
 
 def cell(value: object) -> str:
@@ -58,7 +69,7 @@ def source_link(url: str) -> str:
     else:
         label = url
     return (
-        f'<a class="src" href="{esc(url)}" rel="noopener" title="{esc(url)}">'
+        f'<a class="src" href="{esc(url)}"{external_attrs(url)} title="{esc(url)}">'
         f'{esc(label)}<span aria-hidden="true"> ↗</span></a>'
     )
 
@@ -136,6 +147,11 @@ def base_name(part: str) -> str:
     return re.split(r"\s*\(", part, maxsplit=1)[0].strip()
 
 
+def tool_url(part: str) -> str:
+    """Return the registered official website for a tool label, if any."""
+    return TOOL_URLS.get(normalise_name(base_name(part)), "")
+
+
 def icon_for(part: str, kind: str = "alt") -> str:
     base = base_name(part)
     key = normalise_name(base)
@@ -166,9 +182,18 @@ def render_tool_items(text: str, kind: str = "alt") -> str:
         return ""
     items = []
     for part in parts:
+        base = base_name(part)
+        url = tool_url(part)
+        if url:
+            label = (
+                f'<a class="tool-link" href="{esc(url)}"{external_attrs(url)}>'
+                f'{esc(base)}</a>{esc(part[len(base):])}'
+            )
+        else:
+            label = esc(part)
         items.append(
             f'<span class="{kind}-item">{icon_for(part, kind)}'
-            f'<span class="{kind}-text">{esc(part)}</span></span>'
+            f'<span class="{kind}-text">{label}</span></span>'
         )
     return f'<span class="{kind}-list">' + '<span class="tool-sep">, </span>'.join(items) + "</span>"
 
@@ -239,16 +264,17 @@ def footer() -> str:
     <div>
       <p class="footer-heading">Cite the source</p>
       <p class="small">{esc(EVENT["citation"])}</p>
-      <p class="small"><a href="{esc(EVENT["doi_url"])}" rel="noopener">doi.org/10.5281/zenodo.25015871 ↗</a></p>
+      <p class="small"><a href="{esc(EVENT["doi_url"])}"{external_attrs(EVENT["doi_url"])}>doi.org/10.5281/zenodo.25015871 ↗</a></p>
     </div>
     <div>
       <p class="footer-heading">Links</p>
       <ul class="footer-links">
-        <li><a href="{esc(EVENT["record_url"])}" rel="noopener">Zenodo record ↗</a></li>
-        <li><a href="{esc(EVENT["rstnl_url"])}" rel="noopener">RST-NL ↗</a></li>
-        <li><a href="{esc(EVENT["community_url"])}" rel="noopener">RST-NL community ↗</a></li>
+        <li><a href="{esc(EVENT["record_url"])}"{external_attrs(EVENT["record_url"])}>Zenodo record ↗</a></li>
+        <li><a href="{esc(EVENT["rstnl_url"])}"{external_attrs(EVENT["rstnl_url"])}>RST-NL ↗</a></li>
+        <li><a href="{esc(EVENT["community_url"])}"{external_attrs(EVENT["community_url"])}>RST-NL community ↗</a></li>
         <li><a href="mailto:{esc(EVENT["contact"])}">{esc(EVENT["contact"])}</a></li>
       </ul>
+      <p class="small">External links open in a new tab.</p>
     </div>
   </div>
 </footer>"""
@@ -313,7 +339,7 @@ def render_index() -> str:
       </div>
       <div class="hero-actions">
         <a class="btn" href="#swaps">Jump to the swap list</a>
-        <a class="btn ghost" href="{esc(EVENT["record_url"])}" rel="noopener">Source record <span aria-hidden="true">↗</span></a>
+        <a class="btn ghost" href="{esc(EVENT["record_url"])}"{external_attrs(EVENT["record_url"])}>Source record <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </div>
@@ -323,7 +349,7 @@ def render_index() -> str:
   <div class="wrap">
     <aside class="callout notice">
       <h2>{esc(EVENT["notice_title"])}</h2>
-      <p>{esc(EVENT["notice"])} <a href="{esc(EVENT["record_url"])}" rel="noopener">Read the original Zenodo record <span aria-hidden="true">↗</span></a></p>
+      <p>{esc(EVENT["notice"])} <a href="{esc(EVENT["record_url"])}"{external_attrs(EVENT["record_url"])}>Read the original Zenodo record <span aria-hidden="true">↗</span></a></p>
     </aside>
   </div>
 </section>
@@ -380,7 +406,7 @@ def render_index() -> str:
         <h3 class="subhead">Definitions used in the session</h3>
         <div class="defs">
           {''.join(
-              f'<details class="def"><summary>{esc(item["term"])}</summary><p>{esc(item["text"])}</p><p class="source-line"><a href="{esc(item["source_url"])}" rel="noopener">{esc(item["source_label"])} <span aria-hidden="true">↗</span></a></p></details>'
+              f'<details class="def"><summary>{esc(item["term"])}</summary><p>{esc(item["text"])}</p><p class="source-line"><a href="{esc(item["source_url"])}"{external_attrs(item["source_url"])}>{esc(item["source_label"])} <span aria-hidden="true">↗</span></a></p></details>'
               for item in EVENT["definitions"]
           )}
         </div>
@@ -389,7 +415,7 @@ def render_index() -> str:
         <h3 class="subhead">Policy context</h3>
         <div class="quotes">
           {''.join(
-              f'<figure class="quote"><blockquote>{esc(item["quote"])}</blockquote><figcaption>{esc(item["title"])} · <a href="{esc(item["source_url"])}" rel="noopener">source <span aria-hidden="true">↗</span></a></figcaption></figure>'
+              f'<figure class="quote"><blockquote>{esc(item["quote"])}</blockquote><figcaption>{esc(item["title"])} · <a href="{esc(item["source_url"])}"{external_attrs(item["source_url"])}>source <span aria-hidden="true">↗</span></a></figcaption></figure>'
               for item in EVENT["policy"]
           )}
         </div>
@@ -407,7 +433,7 @@ def render_index() -> str:
     )}
     <div class="resource-grid">
       {''.join(
-          f'<a class="resource" href="{esc(item["url"])}" rel="noopener"><span class="resource-name">{esc(item["name"])}</span><span class="resource-text">{esc(item["text"])}</span></a>'
+          f'<a class="resource" href="{esc(item["url"])}"{external_attrs(item["url"])}><span class="resource-name">{esc(item["name"])}</span><span class="resource-text">{esc(item["text"])}</span></a>'
           for item in EVENT["resources"]
       )}
     </div>
@@ -422,7 +448,7 @@ def render_index() -> str:
         <p class="eyebrow">Get involved</p>
         <p>Want to expand the list, draft a position statement or help build open educational resources?</p>
         <p><a class="btn email" href="mailto:{esc(EVENT["contact"])}">{esc(EVENT["contact"])}</a></p>
-        <p class="small muted">Or find RST-NL at <a href="{esc(EVENT["rstnl_url"])}" rel="noopener">researchsoftwaretraining.nl</a>.</p>
+        <p class="small muted">Or find RST-NL at <a href="{esc(EVENT["rstnl_url"])}"{external_attrs(EVENT["rstnl_url"])}>researchsoftwaretraining.nl</a>.</p>
       </div>
     </div>
   </div>
@@ -441,7 +467,7 @@ def render_index() -> str:
         <p class="citation">{esc(EVENT["citation"])}</p>
         <p class="cite-actions">
           <button class="btn small" type="button" data-copy="{esc(EVENT["citation"])}">Copy citation</button>
-          <a class="btn small ghost" href="{esc(EVENT["doi_url"])}" rel="noopener">Open DOI <span aria-hidden="true">↗</span></a>
+          <a class="btn small ghost" href="{esc(EVENT["doi_url"])}"{external_attrs(EVENT["doi_url"])}>Open DOI <span aria-hidden="true">↗</span></a>
         </p>
         <p class="small muted">Published 9 December 2026 · Version v1 · Licence {esc(EVENT["license"])}.</p>
       </div>
@@ -453,7 +479,7 @@ def render_index() -> str:
           <li><a href="sources/group-2-lsh-nes.pdf">Group 2 — LSH / NES</a><span>PDF</span></li>
           <li><a href="sources/group-3-nes.pdf">Group 3 — NES</a><span>PDF</span></li>
           <li><a href="sources/group-4-mixed.pdf">Group 4 — mixed</a><span>PDF</span></li>
-          <li><a href="{esc(EVENT["record_url"])}" rel="noopener">All files, including the introductory deck <span aria-hidden="true">↗</span></a><span>Zenodo</span></li>
+          <li><a href="{esc(EVENT["record_url"])}"{external_attrs(EVENT["record_url"])}>All files, including the introductory deck <span aria-hidden="true">↗</span></a><span>Zenodo</span></li>
         </ul>
         <p class="small muted">The session's collaborative document listed six groups, but only Groups 1–4 deposited an output PDF. Groups 5–6 are not represented here.</p>
         <p class="small muted">Tool icons: Simple Icons (CC0 collection); individual marks may carry their own licences and remain trademarks of their respective owners, used only to identify the projects. Category icons are original MIT-licensed line icons.</p>
@@ -679,7 +705,7 @@ def render_group(group: dict, previous: dict | None, following: dict | None) -> 
     </div>
     <div class="source-actions">
       <a class="btn" href="{base}{esc(group["source_pdf"])}" download>Download the PDF</a>
-      <a class="btn ghost" href="{esc(EVENT["record_url"])}" rel="noopener">Zenodo record <span aria-hidden="true">↗</span></a>
+      <a class="btn ghost" href="{esc(EVENT["record_url"])}"{external_attrs(EVENT["record_url"])}>Zenodo record <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 
@@ -746,11 +772,18 @@ def validate_data() -> list[str]:
         key = normalise_name(base_name(name))
         if key not in WIKIDATA_IDS and key not in WIKIDATA_GAPS:
             errors.append(f"No Wikidata ID or documented gap for '{name}' (data/wikidata.py)")
+        if key not in TOOL_URLS and key not in LINK_GAPS:
+            errors.append(f"No tool URL or documented gap for '{name}' (data/links.py)")
     for key, qid in WIKIDATA_IDS.items():
         if not re.fullmatch(r"Q\d+", qid):
             errors.append(f"Invalid Wikidata ID for '{key}': {qid!r}")
         if key in WIKIDATA_GAPS:
             errors.append(f"'{key}' is both mapped and listed as a Wikidata gap")
+    for key, url in TOOL_URLS.items():
+        if not re.fullmatch(r"https?://\S+", url):
+            errors.append(f"Invalid tool URL for '{key}': {url!r}")
+        if key in LINK_GAPS:
+            errors.append(f"'{key}' is both linked and listed as a link gap")
     return errors
 
 

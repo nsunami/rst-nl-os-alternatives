@@ -28,6 +28,7 @@ Source record: [10.5281/zenodo.25015871](https://doi.org/10.5281/zenodo.25015871
 │   ├── group1.py … group4.py  # normalized group content
 │   ├── groups.py              # aggregates the four groups
 │   ├── icons.py               # local SVG icon data (Simple Icons + custom category icons)
+│   ├── links.py               # official website URLs for every named tool
 │   ├── wikidata.py            # Wikidata item IDs for every named tool
 │   └── swaps.py               # curated cross-group swap list
 ├── sources/                   # original PDFs (CC BY 4.0)
@@ -67,7 +68,16 @@ Then open <http://localhost:8000/>.
 - **Wikidata identifiers:** `data/wikidata.py`. Every tool name in the tables must
   map to a QID there, or be recorded in `WIKIDATA_GAPS` with a reason; `build.py`
   fails otherwise. Keys use the same normalisation as `data/icons.py`.
+- **Tool website links:** `data/links.py`. Every tool name must map to an official
+  URL in `TOOL_URLS`, or be recorded in `LINK_GAPS` with a reason; `build.py`
+  fails otherwise. Tool names are linked in both the group tables and the swap
+  cards. A row's `source` remains its citation, not its homepage. URLs were
+  reviewed from Wikidata's `P856` on 2026-12-11; update the file when a project
+  moves.
 - **Presentation:** `assets/style.css`.
+- **External links:** `http(s)` links open in a new tab; this is applied by
+  `external_attrs()` in `build.py`. Internal links, `mailto:` links and PDF
+  downloads stay in the current tab.
 
 Each alternative row supports:
 
@@ -91,6 +101,7 @@ Icons are looked up automatically from each tool name (alternative or proprietar
 
 - The site is an independent, community-made summary. It is not affiliated with, endorsed by, or reviewed by RST-NL or the Netherlands eScience Center; this disclaimer is shown on the index page and in the footer of every page.
 - Everything is traceable to the record's six files; the site does not invent replacements.
+- Tool-name links point to official project or vendor websites recorded in `data/links.py`; categories, unnamed items and OS families stay unlinked.
 - Placeholder text in the source (`Lorem Ipsum`, `[Team name]`, empty "Our findings" sections) is marked, not filled in.
 - Ambiguous source entries (`Whisper` listed as proprietary, `VectorCraft`, `Snellius (?)`, the “Audio / Black Box” line) are preserved or flagged as recorded; `GraphPad Prism` and `Microsoft Outlook` are recorded as gaps because the source table has no alternative for them.
 - Only the two organisers named in the record are named; participants are anonymised in the source.

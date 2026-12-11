@@ -724,6 +724,19 @@ ul, ol {
   font-weight: 600;
 }
 
+.tool-link {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.tool-link:hover {
+  color: var(--coral-ink);
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
+
 .tool-sep {
   color: var(--muted);
 }

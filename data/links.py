@@ -1,0 +1,187 @@
+"""Official website links for every tool named in the group tables and swaps.
+
+Keys use the same normalisation as `data/wikidata.py` and `data/icons.py`: the
+tool name lower-cased with every non-alphanumeric character removed. `build.py`
+derives the key with `normalise_name(base_name(token))`, so parenthetical detail
+such as "SPSS (visualisation)" resolves to `spss`.
+
+The URLs are a reviewed snapshot of Wikidata's official website (P856) taken on
+2026-12-11, with manual corrections for regional mirrors, legacy domains and
+service URLs. They are stored locally so `build.py` stays offline and
+stdlib-only. Categories, unnamed items and families without a single website
+are listed in `LINK_GAPS` with the reason; `validate_data()` requires every tool
+name in the data to appear in one of the two maps.
+"""
+
+TOOL_URLS = {
+    "adobeillustrator": "https://www.adobe.com/products/illustrator.html",
+    "adobeindesign": "https://www.adobe.com/products/indesign.html",
+    "adobephotoshop": "https://www.adobe.com/products/photoshop.html",
+    "adobepremierepro": "https://www.adobe.com/products/premiere.html",
+    # suite family: Adobe Creative Cloud
+    "adobesuites": "https://www.adobe.com/creativecloud.html",
+    "alteryx": "https://www.alteryx.com/",
+    "amberscript": "https://www.amberscript.com/",
+    "apachesuperset": "https://superset.apache.org/",
+    "arcgis": "https://www.esri.com/en-us/arcgis/geospatial-platform/overview",
+    "astropy": "https://www.astropy.org/",
+    "atlasti": "https://atlasti.com/",
+    "atrain": "https://github.com/BANDAS-Center/aTrain",
+    "aws": "https://aws.amazon.com/",
+    "azure": "https://azure.microsoft.com/",
+    "bigbluebutton": "https://bigbluebutton.org/",
+    # vendor product page
+    "biopacacqknowledge": "https://www.biopac.com/product/acqknowledge-software/",
+    "blender": "https://www.blender.org/",
+    "canoco5": "https://www.canoco5.com/",
+    "castor": "https://www.castoredc.com/",
+    "chatgpt": "https://chatgpt.com/",
+    "claude": "https://claude.ai/",
+    "cloudflare": "https://www.cloudflare.com/",
+    "cocalc": "https://cocalc.ai/",
+    "codeberg": "https://codeberg.org/",
+    "comsol": "https://www.comsol.com/",
+    # same product as COMSOL
+    "comsolmultiphysics": "https://www.comsol.com/",
+    "confluence": "https://www.atlassian.com/software/confluence",
+    # Microsoft Copilot; GitHub Copilot is a different product
+    "copilot": "https://copilot.microsoft.com/",
+    "deepseek": "https://www.deepseek.com/",
+    "dmponline": "https://dmponline.dcc.ac.uk/",
+    "dswizard": "https://ds-wizard.org/",
+    "duckdb": "https://duckdb.org/",
+    "elan": "https://archive.mpi.nl/tla/elan",
+    "element": "https://element.io/",
+    # same client as Element
+    "elementx": "https://element.io/",
+    "endnote": "https://endnote.com/",
+    "evernote": "https://evernote.com/",
+    "excel": "https://www.microsoft.com/en-us/microsoft-365/excel",
+    "fiji": "https://fiji.sc/",
+    "gdl": "https://gnudatalanguage.github.io/",
+    "gemma": "https://ai.google.dev/gemma",
+    "gimp": "https://www.gimp.org/",
+    "git": "https://git-scm.com/",
+    "githubenterprise": "https://github.com/enterprise",
+    # Zhipu/Z.ai GLM family
+    "glm": "https://z.ai/",
+    "gnuoctave": "https://octave.org/",
+    "godot": "https://godotengine.org/",
+    "googleanalytics": "https://marketingplatform.google.com/about/analytics/",
+    "graphpadprism": "https://www.graphpad.com/",
+    # NV5 Geospatial (formerly Harris)
+    "idl": "https://www.nv5geospatialsoftware.com/Products/IDL",
+    "imagej": "https://imagej.net/ij/",
+    "inception": "https://inception-project.github.io/",
+    "inkscape": "https://inkscape.org/",
+    "jamovi": "https://www.jamovi.org/",
+    "jasp": "https://jasp-stats.org/",
+    "jira": "https://www.atlassian.com/software/jira",
+    "jitsimeet": "https://jitsi.org/jitsi-meet/",
+    "keynote": "https://www.apple.com/keynote/",
+    "kimi": "https://www.kimi.com/",
+    "knime": "https://www.knime.com/",
+    "labplot": "https://labplot.kde.org/",
+    "labview": "https://www.ni.com/en/shop/labview.html",
+    "libreoffice": "https://www.libreoffice.org/",
+    "libreofficecalc": "https://www.libreoffice.org/discover/calc/",
+    "libreofficeimpress": "https://www.libreoffice.org/discover/impress/",
+    "libreofficewriter": "https://www.libreoffice.org/discover/writer/",
+    "limesurvey": "https://www.limesurvey.org/",
+    "llama": "https://www.llama.com/",
+    "macos": "https://www.apple.com/os/macos/",
+    "mailchimp": "https://mailchimp.com/",
+    "matlab": "https://www.mathworks.com/products/matlab.html",
+    "matomo": "https://matomo.org/",
+    # Matrix protocol; Element has its own entry
+    "matrixelement": "https://matrix.org/",
+    "mattermost": "https://mattermost.com/",
+    "maxqda": "https://www.maxqda.com/",
+    "metabase": "https://www.metabase.com/",
+    "microsoft365": "https://www.microsoft.com/en-us/microsoft-365",
+    "microsoftexcel": "https://www.microsoft.com/en-us/microsoft-365/excel",
+    "microsoftforms": "https://www.microsoft.com/en-us/microsoft-365/online-surveys-polls-quizzes",
+    # same suite as Microsoft 365
+    "microsoftoffice365": "https://www.microsoft.com/en-us/microsoft-365",
+    "microsoftoutlook": "https://www.microsoft.com/en-us/microsoft-365/outlook",
+    "microsoftpowerpoint": "https://www.microsoft.com/en-us/microsoft-365/powerpoint",
+    "microsoftproject": "https://www.microsoft.com/en-us/microsoft-365/project",
+    "microsoftteams": "https://www.microsoft.com/en-us/microsoft-teams/group-chat-software",
+    "microsoftword": "https://www.microsoft.com/en-us/microsoft-365/word",
+    "minitab": "https://www.minitab.com/",
+    "mistral": "https://mistral.ai/",
+    "mplus": "https://www.statmodel.com/",
+    "netlify": "https://www.netlify.com/",
+    "nextcloud": "https://nextcloud.com/",
+    "nextcloudoffice": "https://nextcloud.com/office/",
+    "nextcloudtalk": "https://nextcloud.com/talk/",
+    "nvivo": "https://lumivero.com/products/nvivo/",
+    "obsidian": "https://obsidian.md/",
+    # same suite as Microsoft 365
+    "office365": "https://www.microsoft.com/en-us/microsoft-365",
+    "onenote": "https://www.microsoft.com/en-us/microsoft-365/onenote",
+    "opendataeditor": "https://okfn.org/en/projects/open-data-editor/",
+    "openofficecalc": "https://www.openoffice.org/product/calc.html",
+    "openofficeimpress": "https://www.openoffice.org/product/impress.html",
+    "openofficewriter": "https://www.openoffice.org/product/writer.html",
+    "openrefine": "https://openrefine.org/",
+    "orangedatamining": "https://orangedatamining.com/",
+    "origin": "https://www.originlab.com/",
+    "overleaf": "https://www.overleaf.com/",
+    "pages": "https://www.apple.com/pages/",
+    "papeeria": "https://papeeria.com/",
+    "posthog": "https://posthog.com/",
+    "powerbi": "https://powerbi.microsoft.com/",
+    "pspp": "https://www.gnu.org/software/pspp/",
+    "pure": "https://www.elsevier.com/products/pure",
+    "python": "https://www.python.org/",
+    "qgis": "https://qgis.org/",
+    "qualcoder": "https://qualcoder.org/",
+    "qualtrics": "https://www.qualtrics.com/",
+    "qwen": "https://qwen.ai/",
+    "r": "https://www.r-project.org/",
+    # RefWorks became EndNote Fusion in October 2026
+    "refworks": "https://endnote.com/fusion/",
+    # CRAN package page
+    "rveganpackage": "https://cran.r-project.org/package=vegan",
+    "sas": "https://www.sas.com/",
+    "shotcut": "https://shotcut.org/",
+    "simulink": "https://www.mathworks.com/products/simulink.html",
+    "slack": "https://slack.com/",
+    "snapgene": "https://www.snapgene.com/",
+    # SURF Snellius supercomputer
+    "snellius": "https://www.surf.nl/en/dutch-national-supercomputer-snellius",
+    "spss": "https://www.ibm.com/products/spss-statistics",
+    "stata": "https://www.stata.com/",
+    "tableau": "https://www.tableau.com/",
+    "taguette": "https://www.taguette.org/",
+    "teams": "https://www.microsoft.com/en-us/microsoft-teams/group-chat-software",
+    # vendor site; the row names a software family
+    "thermofisheracquisitionsoftware": "https://www.thermofisher.com/",
+    "thunderbird": "https://www.thunderbird.net/",
+    "unrealengine": "https://www.unrealengine.com/",
+    # the source already flags this name as uncertain
+    "vectorcraft": "https://getartcraft.com/apps/vectorcraft",
+    "vercel": "https://vercel.com/",
+    # OpenAI Whisper repository
+    "whisper": "https://github.com/openai/whisper",
+    "windows": "https://www.microsoft.com/en-us/windows/",
+    "wolframmathematica": "https://www.wolfram.com/mathematica/",
+    "xwiki": "https://www.xwiki.org/",
+    "zoom": "https://www.zoom.com/",
+    "zotero": "https://www.zotero.org/",
+    "zulip": "https://zulip.com/",
+}
+
+LINK_GAPS = {
+    "3dmodelling": "\"3D modelling\" is a task, not a named tool; Blender (the alternative) has its own link.",
+    "closedllms": "Category covering ChatGPT, Claude and Copilot, which are linked individually.",
+    "cloudproviders": "Category; AWS, Azure, Cloudflare, Vercel and Netlify are linked individually.",
+    "labacquisitioncontrolsoftware": "Category; LabVIEW, BIOPAC and the Thermo Fisher software are linked separately.",
+    "linux": "Family of distributions (Ubuntu, Debian, Fedora); no single official website.",
+    "measurementcomputers": "Descriptive category for vendor-supplied lab computers; no named product.",
+    "nasacode": "Unnamed NASA X-ray analysis code; the source records its ownership and licence as unclear.",
+    "openweightmodelfamilies": "Category; Kimi, DeepSeek, GLM, Qwen, Gemma, Llama and Mistral are linked individually.",
+    "proprietaryimageanalysissoftware": "Category; the source does not name the proprietary tool.",
+    "proprietaryoperatingsystem": "Category; Windows and macOS are linked individually.",
+}
