@@ -28,6 +28,7 @@ Source record: [10.5281/zenodo.25015871](https://doi.org/10.5281/zenodo.25015871
 │   ├── group1.py … group4.py  # normalized group content
 │   ├── groups.py              # aggregates the four groups
 │   ├── icons.py               # local SVG icon data (Simple Icons + custom category icons)
+│   ├── wikidata.py            # Wikidata item IDs for every named tool
 │   └── swaps.py               # curated cross-group swap list
 ├── sources/                   # original PDFs (CC BY 4.0)
 ├── build.py                   # stdlib-only renderer + link checker
@@ -63,6 +64,9 @@ Then open <http://localhost:8000/>.
 - **Event text, definitions, policy, resources, next steps:** `data/event.py`.
 - **A group's tables and notes:** the corresponding `data/groupN.py`.
 - **The curated summary table:** `data/swaps.py`.
+- **Wikidata identifiers:** `data/wikidata.py`. Every tool name in the tables must
+  map to a QID there, or be recorded in `WIKIDATA_GAPS` with a reason; `build.py`
+  fails otherwise. Keys use the same normalisation as `data/icons.py`.
 - **Presentation:** `assets/style.css`.
 
 Each alternative row supports:

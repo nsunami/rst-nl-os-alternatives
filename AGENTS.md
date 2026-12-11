@@ -23,6 +23,7 @@ Static summary site for the 2026-11-19 RST-NL meet-up. A stdlib-only Python gene
 - Four groups are aggregated in `data/groups.py`. Every group needs `number`, `slug`, `label`, `domain`, `domain_class`, `summary` and `source_pdf`; `validate_data()` also enforces unique slugs, existing PDFs and non-empty swap rows.
 - `data/swaps.py` is the curated summary table. `groups` are 1-based group numbers; `gap: True` means no alternative was identified. Keys: `proprietary`, `alternatives`, `groups`, `caveat`.
 - Group-table rows use `tool/task/what/compat/repro/source` for proprietary tools and `proprietary/alternative/tradeoffs/interop/repro/source` for alternatives. Optional `flag` records source quirks.
+- `data/wikidata.py` maps every tool name (normalised like the icon keys) to a Wikidata QID, with `WIKIDATA_GAPS` for category-style names that have no confident item. `validate_data()` fails when a tool is in neither map, so add an ID or a documented gap whenever you add a tool.
 - `split_alternatives()` splits combined names on commas and `" / "` outside parentheses; parentheses keep values such as `Python (Jupyter, Markdown, Marimo)` or `Open-weight model families (...)` as one item. Use that convention when adding combined values.
 - Do not invent missing replacements. Preserve or flag ambiguous source entries and mark unfilled placeholders. `flag` and `gap` are the intended mechanisms; see the accuracy rules in `README.md`.
 

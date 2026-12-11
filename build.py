@@ -24,6 +24,7 @@ from data.icons import (
     PROPRIETARY_ICONS,
     PROPRIETARY_MONOGRAMS,
 )
+from data.wikidata import WIKIDATA_GAPS, WIKIDATA_IDS
 
 ROOT = Path(__file__).resolve().parent
 
@@ -703,6 +704,25 @@ def render_group(group: dict, previous: dict | None, following: dict | None) -> 
 # ---------------------------------------------------------------------------
 
 
+def tool_names() -> set[str]:
+    """Collect every tool name from the structured group and swap fields."""
+    names: set[str] = set()
+    for group in GROUPS:
+        for row in group["proprietary"]:
+            names.update(split_alternatives(row.get("tool", "")))
+        for row in group["alternatives"]:
+            names.update(split_alternatives(row.get("proprietary", "")))
+            names.update(split_alternatives(row.get("alternative", "")))
+        for row in group["extras"]:
+            names.update(split_alternatives(row.get("proprietary", "")))
+            names.update(split_alternatives(row.get("alternative", "")))
+    for category in SWAP_GROUPS:
+        for row in category["rows"]:
+            names.update(split_alternatives(row.get("proprietary", "")))
+            names.update(split_alternatives(row.get("alternatives", "")))
+    return names
+
+
 def validate_data() -> list[str]:
     errors = []
     slugs = set()
@@ -722,6 +742,15 @@ def validate_data() -> list[str]:
         for row in category["rows"]:
             if not row.get("proprietary") or not row.get("caveat"):
                 errors.append(f"Swap row missing proprietary/caveat in '{category.get('id')}'")
+    for name in sorted(tool_names()):
+        key = normalise_name(base_name(name))
+        if key not in WIKIDATA_IDS and key not in WIKIDATA_GAPS:
+            errors.append(f"No Wikidata ID or documented gap for '{name}' (data/wikidata.py)")
+    for key, qid in WIKIDATA_IDS.items():
+        if not re.fullmatch(r"Q\d+", qid):
+            errors.append(f"Invalid Wikidata ID for '{key}': {qid!r}")
+        if key in WIKIDATA_GAPS:
+            errors.append(f"'{key}' is both mapped and listed as a Wikidata gap")
     return errors
 
 
