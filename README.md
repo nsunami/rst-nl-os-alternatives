@@ -33,6 +33,7 @@ Source record: [10.5281/zenodo.25015871](https://doi.org/10.5281/zenodo.25015871
 │   └── swaps.py               # curated cross-group swap list
 ├── sources/                   # original PDFs (CC BY 4.0)
 ├── build.py                   # stdlib-only renderer + link checker
+├── .github/workflows/pages.yml # CI: build, validate, publish to GitHub Pages
 ├── .nojekyll                  # GitHub Pages: serve the generated HTML as-is
 └── README.md
 ```
@@ -127,12 +128,20 @@ Assets are local: Work Sans and Open Sans WOFF2 files in `assets/fonts/`. No ext
 
 ## Deploy
 
-The generated files are plain HTML/CSS/JS. For GitHub Pages:
+The site is published to GitHub Pages by [`.github/workflows/pages.yml`](.github/workflows/pages.yml) on every push to `main`, and on demand from **Actions → Deploy to GitHub Pages → Run workflow**.
 
-1. Commit the generated `index.html`, `groups/`, `assets/`, `sources/` and `.nojekyll`.
-2. In the repository settings, publish from the branch root (or the folder containing `index.html`).
+The workflow:
 
-No Jekyll build is needed; `.nojekyll` tells Pages to serve the files as-is. If you prefer a build step, add a workflow that runs `python3 build.py` before uploading the artifact.
+1. runs `python3 build.py` on Python 3.12 — content validation, all five pages regenerated, internal links and anchors checked;
+2. fails if `git diff --exit-code` shows stale generated pages, so the committed HTML must match `data/`, `build.py` and `assets/style.css`;
+3. stages only the public files — `index.html`, `groups/`, `assets/`, `sources/`, `.nojekyll` — and uploads them as a Pages artifact;
+4. deploys that artifact. No Jekyll build and no `gh-pages` branch are involved.
+
+One-time repository setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**. The site is then served at <https://nsunami.github.io/rst-nl-os-alternatives/>; all internal links are relative, so the project subpath needs no configuration.
+
+Because the workflow rebuilds and validates, a push that forgets to commit the regenerated `index.html` / `groups/*.html` fails instead of publishing stale pages. Run `python3 build.py` and commit before pushing.
+
+The generated files are plain HTML/CSS/JS and can still be served from any static host, or from a branch root, with `.nojekyll` telling Pages to serve them as-is.
 
 ## Licence
 

@@ -43,6 +43,14 @@ Static summary site for the 2026-11-19 RST-NL meet-up. A stdlib-only Python gene
 - Useful scopes: `data`, `groups`, `swaps`, `icons`, `design`, `build`, `sources`, `docs`. Keep the summary imperative and lower-case.
 - Commit regenerated `index.html` / `groups/*.html` together with the source data, template or CSS change that produced them; do not commit only one side.
 
+## CI and deployment
+
+- `.github/workflows/pages.yml` publishes the site to GitHub Pages on every push to `main`, and manually via **Actions → Deploy to GitHub Pages → Run workflow**.
+- The `build` job runs `python3 build.py` on Python 3.12 (the full validator and link checker), then `git diff --exit-code`. A change to `data/`, `build.py` or `assets/style.css` without the regenerated pages fails the job with "committed pages are up to date" — run `python3 build.py` and commit before pushing.
+- Only the public files are staged into `_site/` (`index.html`, `groups/`, `assets/`, `sources/`, `.nojekyll`); `data/`, `build.py` and the rest of the repo are not published.
+- The workflow requires **Settings → Pages → Source: GitHub Actions**. Do not switch Pages back to branch deployment: the committed HTML would then be served without the build check.
+- Pages URLs are project-scoped (`https://nsunami.github.io/rst-nl-os-alternatives/`), which works because every internal link is relative. Do not introduce root-absolute paths (`/assets/...`).
+
 ## Verification
 
 - No test, lint or typecheck suite exists. The primary gate is `python3 build.py` exiting 0 with `Internal links OK.`

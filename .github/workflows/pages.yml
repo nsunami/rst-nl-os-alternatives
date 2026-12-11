@@ -1,0 +1,79 @@
+name: Deploy to GitHub Pages
+
+# Builds the static site with the stdlib-only generator, then publishes the
+# generated files as a Pages artifact. No Jekyll build, no gh-pages branch.
+#
+# One-time repository setting: Settings → Pages → Build and deployment →
+# Source: "GitHub Actions".
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never let two deployments overlap; let a running deploy finish so the
+# published site is always a complete build.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      # Validates the data, regenerates all pages and checks every internal
+      # link/anchor. Exits non-zero on any problem.
+      - name: Build and validate
+        run: python3 build.py
+
+      # The generated HTML is a committed deliverable: fail when data,
+      # templates or CSS have moved on but the pages were not regenerated.
+      - name: Check that committed pages are up to date
+        run: |
+          if ! git diff --exit-code; then
+            echo "::error::index.html or groups/*.html are stale. Run 'python3 build.py' and commit the regenerated pages."
+            exit 1
+          fi
+
+      - name: Stage the site
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -R groups assets sources _site/
+          cp .nojekyll _site/
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          # .nojekyll must not be skipped; the action ignores dotfiles by default.
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
