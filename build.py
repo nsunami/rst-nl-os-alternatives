@@ -233,6 +233,7 @@ def footer(base: str = "") -> str:
       <img class="footer-logo" src="{base}assets/brand/logo-rst-footer.png" width="3835" height="512" alt="Research Software Training NL and Netherlands eScience Center">
       <p class="footer-brand">Open Source Alternatives · Meet-Up 2026</p>
       <p>19 November 2026 · Netherlands eScience Center</p>
+      <p class="footer-notice">{esc(EVENT["notice_short"])}</p>
       <p class="small">Summary compiled from the published materials. Source content is licensed CC BY 4.0; the build script, stylesheet and JavaScript are MIT.</p>
       <p class="small">Design: RST-NL · fonts Work Sans / Open Sans (SIL OFL) · logo © RST-NL / eScience Center · hero photo CC BY 4.0.</p>
     </div>
@@ -319,6 +320,15 @@ def render_index() -> str:
     <div class="hero-media">
       <img src="assets/img/hero.jpg" width="2046" height="1355" fetchpriority="high" alt="Participants working together around a table at an RST-NL event">
     </div>
+  </div>
+</section>
+
+<section class="section" id="disclaimer">
+  <div class="wrap">
+    <aside class="callout notice">
+      <h2>{esc(EVENT["notice_title"])}</h2>
+      <p>{esc(EVENT["notice"])} <a href="{esc(EVENT["record_url"])}" rel="noopener">Read the original Zenodo record <span aria-hidden="true">↗</span></a></p>
+    </aside>
   </div>
 </section>
 

@@ -231,6 +231,17 @@ EVENT = {
             ),
         },
     ],
+    # The disclaimer is site-editorial text, not content from the Zenodo record.
+    "notice_title": "Unofficial community summary",
+    "notice": (
+        "This is an independent, community-made summary of the 2026 RST-NL Meet-Up. "
+        "It is not affiliated with, endorsed by, or reviewed by Research Software Training "
+        "Netherlands (RST-NL) or the Netherlands eScience Center."
+    ),
+    "notice_short": (
+        "Unofficial community summary — not affiliated with, endorsed by, or reviewed by "
+        "RST-NL or the Netherlands eScience Center."
+    ),
     "provenance": (
         "This summary was compiled from the four published group PDFs and the 16-slide "
         "introductory deck. Tables were normalised for the web; placeholder text such as "

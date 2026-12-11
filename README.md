@@ -87,6 +87,7 @@ Icons are looked up automatically from each tool name (alternative or proprietar
 
 ### Accuracy rules used here
 
+- The site is an independent, community-made summary. It is not affiliated with, endorsed by, or reviewed by RST-NL or the Netherlands eScience Center; this disclaimer is shown on the index page and in the footer of every page.
 - Everything is traceable to the record's six files; the site does not invent replacements.
 - Placeholder text in the source (`Lorem Ipsum`, `[Team name]`, empty "Our findings" sections) is marked, not filled in.
 - Ambiguous source entries (`Whisper` listed as proprietary, `VectorCraft`, `Snellius (?)`, the “Audio / Black Box” line) are preserved or flagged as recorded; `GraphPad Prism` and `Microsoft Outlook` are recorded as gaps because the source table has no alternative for them.

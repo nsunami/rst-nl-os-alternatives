@@ -1230,6 +1230,15 @@ ul, ol {
   line-height: 1.55;
 }
 
+.footer-notice {
+  margin: .9rem 0;
+  padding-top: .9rem;
+  border-top: 1px solid rgba(230, 244, 248, .25);
+  color: #fff;
+  font-size: .8rem;
+  line-height: 1.55;
+}
+
 /* --------------------------------------------------------------------------
    Group pages
    -------------------------------------------------------------------------- */
@@ -1380,6 +1389,15 @@ ul, ol {
 
 .callout.warn p {
   color: var(--muted);
+}
+
+.callout.notice {
+  background: color-mix(in srgb, var(--teal) 14%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--teal) 45%, var(--line));
+}
+
+.callout.notice p {
+  color: var(--ink);
 }
 
 .source-box {
