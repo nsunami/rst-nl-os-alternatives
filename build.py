@@ -270,6 +270,7 @@ def footer() -> str:
       <p class="footer-heading">Links</p>
       <ul class="footer-links">
         <li><a href="{esc(EVENT["record_url"])}"{external_attrs(EVENT["record_url"])}>Zenodo record ↗</a></li>
+        <li><a href="{esc(EVENT["repo_url"])}"{external_attrs(EVENT["repo_url"])}>GitHub repository ↗</a></li>
         <li><a href="{esc(EVENT["rstnl_url"])}"{external_attrs(EVENT["rstnl_url"])}>RST-NL ↗</a></li>
         <li><a href="{esc(EVENT["community_url"])}"{external_attrs(EVENT["community_url"])}>RST-NL community ↗</a></li>
         <li><a href="mailto:{esc(EVENT["contact"])}">{esc(EVENT["contact"])}</a></li>
