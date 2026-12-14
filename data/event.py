@@ -28,6 +28,7 @@ EVENT = {
     "record_url": "https://zenodo.org/records/25015871",
     "community_url": "https://zenodo.org/communities/rst-nl",
     "rstnl_url": "https://researchsoftwaretraining.nl/",
+    "repo_url": "https://github.com/nsunami/rst-nl-os-alternatives",
     "contact": "rstnl@esciencecenter.nl",
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
